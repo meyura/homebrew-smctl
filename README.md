@@ -10,23 +10,17 @@ Unofficial Homebrew Cask tap for [`leaperone/smctl`](https://github.com/leaperon
 brew install --cask meyura/smctl/smctl
 ```
 
-Install the privileged daemon (required for fan control):
-
-```bash
-sudo smctl daemon install
-```
+*(You will be prompted for your password to automatically install the privileged `smctld` daemon.)*
 
 ## Upgrade
 
 ```bash
 brew update && brew upgrade --cask smctl
-sudo smctl daemon install
 ```
 
 ## Uninstall
 
 ```bash
-sudo smctl daemon uninstall
 brew uninstall --cask smctl
 brew untap meyura/smctl
 ```

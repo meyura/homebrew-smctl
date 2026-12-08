@@ -15,12 +15,16 @@ cask "smctl" do
   binary "smctl-#{version}-arm64/smctl"
   binary "smctl-#{version}-arm64/smctld"
 
-  caveats <<~EOS
-    To enable fan control, install the privileged helper daemon:
-      sudo smctl daemon install
+  postflight do
+    system_command "#{staged_path}/smctl-#{version}-arm64/smctl",
+                   args: ["daemon", "install"],
+                   sudo: true
+  end
 
-    After upgrading smctl, re-run the command above to update the daemon.
-    Before uninstalling smctl, remove the daemon first:
-      sudo smctl daemon uninstall
-  EOS
+  uninstall script: {
+    executable:   "#{staged_path}/smctl-#{version}-arm64/smctl",
+    args:         ["daemon", "uninstall"],
+    sudo:         true,
+    must_succeed: false,
+  }
 end
