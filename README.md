@@ -1,20 +1,32 @@
-# Local Smctl
+# homebrew-smctl
 
-## How do I install packages?
+Unofficial Homebrew Cask tap for [`leaperone/smctl`](https://github.com/leaperone/smctl) using official prebuilt Apple Silicon (`arm64`) binaries — **no Xcode required**.
 
-`brew install local/smctl/<package>`
+> **Disclaimer:** This is an unofficial tap. All binaries are downloaded directly from the official [`leaperone/smctl` GitHub Releases](https://github.com/leaperone/smctl/releases) (Apple notarized). Versions are automatically synced via GitHub Actions.
 
-You can also run `brew tap local/smctl` and then install by name.
-If a formula and a cask share a name, use `brew install --cask` to select the cask.
+## Install
 
-Or, in a `brew bundle` `Brewfile`:
-
-```ruby
-tap "local/smctl"
-brew "<formula>"
-cask "<cask>"
+```bash
+brew install --cask meyura/smctl/smctl
 ```
 
-## Documentation
+Install the privileged daemon (required for fan control):
 
-`brew help`, `man brew` or check [Homebrew's documentation](https://docs.brew.sh).
+```bash
+sudo smctl daemon install
+```
+
+## Upgrade
+
+```bash
+brew update && brew upgrade --cask smctl
+sudo smctl daemon install
+```
+
+## Uninstall
+
+```bash
+sudo smctl daemon uninstall
+brew uninstall --cask smctl
+brew untap meyura/smctl
+```
