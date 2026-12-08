@@ -15,7 +15,7 @@ cask "smctl" do
   binary "smctl-#{version}-arm64/smctl"
   binary "smctl-#{version}-arm64/smctld"
 
-  postflight do
+  postflight_steps do
     system_command "#{staged_path}/smctl-#{version}-arm64/smctl",
                    args: ["daemon", "install"],
                    sudo: true
