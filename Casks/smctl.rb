@@ -1,6 +1,6 @@
 cask "smctl" do
-  version "0.2.3"
-  sha256 :no_check
+  version "0.2.4"
+  sha256 "a9bac1c53b12ffb0c29765a9e34644bcb536f76bf046e0d7ae1dae7133420b36"
 
   url "https://github.com/leaperone/smctl/releases/download/v#{version}/smctl-#{version}-arm64.zip"
   name "smctl"
