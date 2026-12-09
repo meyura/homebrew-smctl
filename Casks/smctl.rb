@@ -15,16 +15,15 @@ cask "smctl" do
   binary "smctl-#{version}-arm64/smctl"
   binary "smctl-#{version}-arm64/smctld"
 
-  postflight do
-    system_command "#{staged_path}/smctl-#{version}-arm64/smctl",
-                   args: ["daemon", "install"],
-                   sudo: true
-  end
-
   uninstall script: {
     executable:   "#{staged_path}/smctl-#{version}-arm64/smctl",
     args:         ["daemon", "uninstall"],
     sudo:         true,
     must_succeed: false,
   }
+
+  caveats <<~EOS
+    安装或升级后，如需注册或重启守护进程，请运行：
+      sudo smctl daemon install
+  EOS
 end
