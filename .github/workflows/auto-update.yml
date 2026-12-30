@@ -2,25 +2,30 @@ name: Auto Update smctl
 
 on:
   schedule:
-    - cron: "0 */12 * * *"
+    - cron: "23 */12 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: auto-update-smctl
+  cancel-in-progress: false
+
 jobs:
   update:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - name: Check and update smctl version
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          LATEST=$(curl -fsSL -H "Authorization: Bearer $GITHUB_TOKEN" -H "Accept: application/vnd.github+json" https://api.github.com/repos/leaperone/smctl/releases/latest | jq -r '.tag_name' | sed 's/^v//')
+          TAG=$(curl -fsSL -H "Authorization: Bearer $GITHUB_TOKEN" -H "Accept: application/vnd.github+json" https://api.github.com/repos/leaperone/smctl/releases/latest | jq -r '.tag_name')
+          LATEST="${TAG#v}"
           CURRENT=$(grep -E '^\s*version "' Casks/smctl.rb | sed -E 's/.*"([^"]+)".*/\1/')
-          echo "Current: $CURRENT, Latest: $LATEST"
+          echo "Current: $CURRENT, Latest: $LATEST ($TAG)"
 
           if [ -z "$LATEST" ] || [ "$LATEST" = "null" ]; then
             echo "Failed to fetch latest version."
@@ -28,7 +33,7 @@ jobs:
           fi
 
           git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
           if [ "$LATEST" = "$CURRENT" ]; then
             LAST_COMMIT=$(git log -1 --format=%ct)
@@ -44,10 +49,12 @@ jobs:
             exit 0
           fi
 
-          URL="https://github.com/leaperone/smctl/releases/download/v${LATEST}/smctl-${LATEST}-arm64.zip"
+          TAG_PREFIX="${TAG%"$LATEST"}"
+          URL="https://github.com/leaperone/smctl/releases/download/${TAG}/smctl-${LATEST}-arm64.zip"
           curl -fsSL "$URL" -o smctl.zip
           SHA=$(sha256sum smctl.zip | awk '{print $1}')
 
+          sed -i -E 's|releases/download/[^/]+/|releases/download/'"${TAG_PREFIX}"'#{version}/|' Casks/smctl.rb
           sed -i -E 's/version "[^"]+"/version "'"$LATEST"'"/' Casks/smctl.rb
           sed -i -E 's/sha256 .*/sha256 "'"$SHA"'"/' Casks/smctl.rb
 
