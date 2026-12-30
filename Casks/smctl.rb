@@ -12,6 +12,8 @@ cask "smctl" do
     strategy :github_latest
   end
 
+  depends_on arch: :arm64
+
   binary "smctl-#{version}-arm64/smctl"
   binary "smctl-#{version}-arm64/smctld"
 
