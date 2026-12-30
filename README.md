@@ -10,12 +10,17 @@ Unofficial Homebrew Cask tap for [`leaperone/smctl`](https://github.com/leaperon
 brew install --cask meyura/smctl/smctl
 ```
 
-*(You will be prompted for your password to automatically install the privileged `smctld` daemon.)*
+After installing or upgrading, register or restart the privileged `smctld` daemon:
+
+```bash
+sudo smctl daemon install
+```
 
 ## Upgrade
 
 ```bash
 brew update && brew upgrade --cask smctl
+sudo smctl daemon install
 ```
 
 ## Uninstall
